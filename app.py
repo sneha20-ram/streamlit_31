@@ -1,13 +1,13 @@
 import streamlit as st
 
-# ✅ Always initialize session state
+
 if "page" not in st.session_state:
     st.session_state.page = "home"
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# ---------- HOME PAGE ----------
+
 def home_page():
     st.title("🌾 AgroFix AI")
     st.subheader("Smart Farming Assistant for Tamil Nadu Farmers")
@@ -24,7 +24,7 @@ def home_page():
         st.session_state.page = "login"
         st.rerun()
 
-# ---------- LOGIN PAGE ----------
+
 def login_page():
     st.title("🔐 Login")
 
@@ -45,19 +45,19 @@ def login_page():
         st.session_state.page = "home"
         st.rerun()
 
-# ---------- DASHBOARD ----------
+
 def dashboard_page():
     st.title("🤖 AgroFix AI – Farmer Assistant")
     st.success("Welcome, Vivasayi 🌾")
 
     st.write("Ask anything about crops, pests, weather, or fertilizers.")
 
-    # Display chat history
+    
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    # Chat input
+    
     user_input = st.chat_input("Type your farming question here...")
 
     if user_input:
@@ -78,7 +78,7 @@ def dashboard_page():
         st.session_state.messages = []
         st.rerun()
 
-# ---------- PAGE ROUTER ----------
+
 if st.session_state.page == "home":
     home_page()
 elif st.session_state.page == "login":
